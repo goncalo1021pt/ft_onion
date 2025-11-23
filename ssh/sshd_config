@@ -1,0 +1,81 @@
+# SSH Server Configuration - Hardened for Security
+
+# Change default SSH port (security through obscurity + required by subject)
+Port 4242
+
+# Listen on all interfaces
+ListenAddress 0.0.0.0
+
+# Protocol version (only SSH2, SSH1 is insecure)
+Protocol 2
+
+# Host keys for SSH2 (server identity)
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Security: Disable root login (major security risk)
+PermitRootLogin no
+
+# Security: Only allow public key authentication (no passwords!)
+PubkeyAuthentication yes
+PasswordAuthentication no
+PermitEmptyPasswords no
+
+# Security: Disable challenge-response (no interactive auth)
+ChallengeResponseAuthentication no
+
+# Security: Disable keyboard-interactive authentication
+KbdInteractiveAuthentication no
+
+# Security: Disable PAM (we're using keys only)
+UsePAM no
+
+# Location of authorized keys file
+AuthorizedKeysFile .ssh/authorized_keys
+
+# Security: Disable X11 forwarding (not needed, reduces attack surface)
+X11Forwarding no
+
+# Security: Disable TCP forwarding (prevents tunneling abuse)
+AllowTcpForwarding no
+
+# Security: Disable agent forwarding (prevents key theft)
+AllowAgentForwarding no
+
+# Security: Disable gateway ports (no remote port forwarding)
+GatewayPorts no
+
+# Security: Disable stream local forwarding
+AllowStreamLocalForwarding no
+
+# Performance: Enable compression
+Compression yes
+
+# Logging level (INFO shows login attempts)
+LogLevel INFO
+
+# Login grace time (how long to wait for auth - 30 seconds)
+LoginGraceTime 30
+
+# Max authentication attempts before disconnect (prevents brute force)
+MaxAuthTries 3
+
+# Max concurrent sessions per connection
+MaxSessions 2
+
+# Keep connection alive (prevents timeouts)
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+# Disable banner (don't reveal system info)
+Banner none
+
+# Print last login time
+PrintLastLog yes
+
+# Subsystem for SFTP (file transfer)
+Subsystem sftp /usr/lib/ssh/sftp-server
+
+# Optional: Restrict to specific user (uncomment and change username)
+# AllowUsers ftuser

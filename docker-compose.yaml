@@ -1,0 +1,41 @@
+services:
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: ft_onion_nginx
+    networks:
+      - ft_onion_network
+    restart: unless-stopped
+
+  tor:
+    build:
+      context: ./tor
+      dockerfile: Dockerfile
+    container_name: ft_onion_tor
+    depends_on:
+      - nginx
+    volumes:
+      - tor_data:/var/lib/tor/hidden_service 
+    networks:
+      - ft_onion_network
+    restart: unless-stopped
+
+  ssh:
+    build:
+      context: ./ssh
+      dockerfile: Dockerfile
+    container_name: ft_onion_ssh
+    ports:
+      - "4242:4242"
+    networks:
+      - ft_onion_network
+    restart: unless-stopped
+
+volumes:
+  tor_data:
+    driver: local
+
+networks:
+  ft_onion_network:
+    driver: bridge

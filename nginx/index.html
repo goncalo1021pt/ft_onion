@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ft_onion - Hidden Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .onion {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+        
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .tech {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tech-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 10px;
+            font-weight: bold;
+        }
+        
+        a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Dark Side</h1>
+        <div class="onion">🧅</div>
+        <p>You've successfully accessed a Tor Hidden Service!</p>
+        <p>This is the <strong>ft_onion</strong> project - a demonstration of hosting an anonymous web service on the Tor network.</p>
+        
+        <div class="info">
+            <h2>🔐 Privacy & Security</h2>
+            <p>Your connection is routed through the Tor network, providing anonymity for both the server and the client.</p>
+            <p>No one can easily determine the physical location or IP address of this server.</p>
+        </div>
+        
+        <div class="tech">
+            <div class="tech-item">🐳 Docker</div>
+            <div class="tech-item">🌐 Nginx</div>
+            <div class="tech-item">🧅 Tor</div>
+            <div class="tech-item">🔑 SSH</div>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.8;">
+            Built for educational purposes as part of the Piscine Cybersecurity project.
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+Main Tor Manual: https://2019.www.torproject.org/docs/tor-manual.html.en
+Hidden Services Guide: https://community.torproject.org/onion-services/setup/
+Latest torrc Documentation: https://manpages.debian.org/testing/tor/torrc.5.en.html
+
+alternative ExitPolicy syntax:
+# Allow HTTP/HTTPS exit traffic only
+ExitPolicy accept *:80
+ExitPolicy accept *:443
+ExitPolicy reject *:*
+
+# Reject all (what we use)
+ExitPolicy reject *:*
+
+# Allow everything (become exit node - NOT RECOMMENDED)
+ExitPolicy accept *:*
+
+# Allow specific IPs
+ExitPolicy accept 192.168.1.0/24:*
+ExitPolicy reject *:*
+
+alternative socksport configurations:
+SocksPort 0                      # Disabled (what we use)
+SocksPort 9050                   # Listen on localhost:9050
+SocksPort 0.0.0.0:9050          # Listen on all interfaces (DANGEROUS!)
+SocksPort unix:/var/run/tor.sock # Unix socket instead of TCP
+
+log formats:
+Log [LEVEL] [DESTINATION]
+Log notice stdout                     # Console (what we use)
+Log notice file /var/log/tor/tor.log  # File on disk
+Log notice syslog                     # System log daemon
+Log notice android                    # Android logging (mobile)
+
+tor circuit diagrams:
+#Your Computer → Guard Node → Middle Node → Exit Node → Destination (clearnet)
+#   (Client)      (Entry)      (Relay)       (Exit)      (e.g., google.com)
+#     |             |            |             |              |
+#  [Encrypted]--[Encrypted]--[Encrypted]--[Decrypted]--[Plain HTTP]
+
+How Exit Nodes Work:
+Step-by-Step Flow:
+User Action:
+
+You want to visit http://example.com anonymously
+You configure your browser to use Tor
+Entry (Guard Node):
+
+Your computer connects to a Guard node
+Traffic is encrypted 3 times (like layers of an onion 🧅)
+Guard knows YOUR IP, but not your destination
+Middle Nodes:
+
+Traffic bounces through 1+ middle relays
+Each relay peels off one encryption layer
+Middle nodes know NOTHING (not source, not destination)
+Exit Node:
+
+Final Tor node in the circuit
+Peels off the last encryption layer
+Makes the actual request to example.com
+Exit node's IP appears in example.com's logs
+Returns response back through the circuit
+Destination Server:
+
+Sees the request coming from the EXIT NODE's IP
+Has NO IDEA about your real IP
+Thinks the exit node is the actual user
+
+The Tor Network Needs Exit Nodes!
+Despite the risks, exit nodes are CRITICAL for Tor to work:
+
+Why they're important:
+Allow Tor users to access clearnet anonymously
+Essential for journalists, activists, whistleblowers
+Enable censorship circumvention
+Provide privacy for everyone
+Who should run exit nodes:
+Organizations with legal resources (EFF, libraries, universities)
+People with dedicated infrastructure (not home internet)
+Those who understand legal risks and have consulted lawyers
+People in countries with strong legal protections
+Who should NOT run exit nodes:
+Home users on residential ISP
+People who can't handle legal pressure
+Anyone sharing an IP with personal activities
+People in countries with weak legal protections

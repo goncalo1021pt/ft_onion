@@ -1,0 +1,17 @@
+# Where Tor stores its data and state files
+DataDirectory /var/lib/tor
+
+# Directory containing your .onion address and private key
+HiddenServiceDir /var/lib/tor/hidden_service/
+
+# Forward .onion traffic to nginx container on port 80
+HiddenServicePort 80 nginx:80
+
+# Disable SOCKS proxy (we're hosting, not browsing)
+SocksPort 0
+
+# Don't allow exit traffic (not an exit node)
+ExitPolicy reject *:*
+
+# Log important events to console
+Log notice stdout
